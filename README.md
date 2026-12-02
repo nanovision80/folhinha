@@ -199,9 +199,16 @@ npx tauri icon assets/icon.png
 
 ### 📦 Publicando uma nova versão
 
+As releases são geradas automaticamente pelo GitHub Actions (`.github/workflows/release.yml`), que compila num Windows de verdade:
+
 1. Atualize `"version"` em `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` e `package.json`.
-2. Rode `npm run build` (ou a compilação cruzada acima).
-3. Crie uma *release* no GitHub com a tag `vX.Y.Z` e anexe o instalador e o `.exe`.
+2. Escreva as novidades em `.github/RELEASE_NOTES.md`.
+3. Faça o commit e envie uma tag:
+   ```bash
+   git tag v1.1.0
+   git push origin v1.1.0
+   ```
+4. Em poucos minutos, a release aparece em *Releases* com o instalador e a versão portátil anexados.
 
 ---
 

@@ -1,0 +1,48 @@
+name: Release
+
+# Ao enviar uma tag "vX.Y.Z", compila no Windows e publica a release
+# com o instalador e a versão portátil.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Compilar
+        run: npx tauri build
+
+      - name: Preparar arquivos
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item src-tauri/target/release/bundle/nsis/*-setup.exe dist/
+          Copy-Item src-tauri/target/release/folhinha.exe dist/Folhinha-portatil.exe
+          Get-ChildItem dist
+
+      - name: Publicar release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Folhinha ${{ github.ref_name }}
+          body_path: .github/RELEASE_NOTES.md
+          files: dist/*
