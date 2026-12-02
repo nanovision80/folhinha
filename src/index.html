@@ -7,45 +7,122 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <header class="toolbar">
-    <div class="nav">
-      <button class="icon-btn" id="prev" title="Anterior (←)" aria-label="Anterior">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
-      </button>
-      <button class="icon-btn" id="next" title="Próximo (→)" aria-label="Próximo">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
-      </button>
-      <h1 id="title"></h1>
+  <!-- Ícones reutilizáveis -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path class="dots" d="M8 14h.01M12 14h.01M16 14h.01M8 17.5h.01M12 17.5h.01"/></symbol>
+    <symbol id="i-week" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M9.5 10v10.5M14.5 10v10.5"/></symbol>
+    <symbol id="i-month" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></symbol>
+    <symbol id="i-year" viewBox="0 0 24 24"><path d="M8.5 6h12M8.5 12h12M8.5 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 9V3.5h10V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9M10 20a2.2 2.2 0 0 0 4 0"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.6V4.5a1 1 0 0 1 1-1h8.1a1 1 0 0 1 .7.3l7.4 7.4a1.5 1.5 0 0 1 0 2.1l-7.6 7.6a1.5 1.5 0 0 1-2.1 0l-7.2-7.6a1 1 0 0 1-.3-.7z"/><path d="M8 8h.01"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.5h.01"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand" aria-hidden="true"><svg><use href="#i-cal"/></svg></div>
+    <div class="navpair">
+      <button class="nav-btn" id="prev" title="Anterior (←)" aria-label="Anterior"><svg><use href="#i-left"/></svg></button>
+      <button class="nav-btn" id="next" title="Próximo (→)" aria-label="Próximo"><svg><use href="#i-right"/></svg></button>
     </div>
-    <div class="actions">
-      <button class="btn" id="today" title="Ir para hoje (H)">Hoje</button>
+    <h1 id="title"></h1>
+    <div class="top-actions">
+      <button class="pill" id="today" title="Ir para hoje (H)"><svg><use href="#i-cal"/></svg><span>Hoje</span></button>
       <div class="segmented" role="tablist" aria-label="Visualização">
-        <button role="tab" data-view="week" title="Semana (S)">Semana</button>
-        <button role="tab" data-view="month" title="Mês (M)">Mês</button>
-        <button role="tab" data-view="year" title="Ano (A)">Ano</button>
+        <button role="tab" data-view="week" title="Semana (S)"><svg><use href="#i-week"/></svg><span>Semana</span></button>
+        <button role="tab" data-view="month" title="Mês (M)"><svg><use href="#i-month"/></svg><span>Mês</span></button>
+        <button role="tab" data-view="year" title="Ano (A)"><svg><use href="#i-year"/></svg><span>Ano</span></button>
       </div>
+      <button class="gear" id="settings-btn" title="Configurações" aria-label="Configurações"><svg><use href="#i-gear"/></svg></button>
     </div>
   </header>
 
-  <main id="view"></main>
+  <div class="workspace">
+    <main id="view"></main>
 
+    <aside id="sidebar" aria-label="Painel lateral">
+      <section class="card mini-card" id="mini-prev" title="Abrir este mês"></section>
+      <section class="card mini-card" id="mini-next" title="Abrir este mês"></section>
+      <section class="card">
+        <h3><svg><use href="#i-tag"/></svg>Legenda</h3>
+        <ul class="legend">
+          <li><span class="swatch note"></span>Anotação</li>
+          <li><span class="swatch holiday"></span>Feriado nacional</li>
+          <li><span class="swatch optional"></span>Ponto facultativo</li>
+          <li><span class="swatch today"></span>Hoje</li>
+        </ul>
+      </section>
+      <section class="card upcoming-card">
+        <h3><svg><use href="#i-bell"/></svg>Próximos eventos</h3>
+        <ul class="upcoming" id="upcoming"></ul>
+      </section>
+    </aside>
+  </div>
+
+  <footer class="statusbar">
+    <span class="today-label"><svg><use href="#i-info"/></svg><span id="today-label"></span></span>
+    <div class="status-actions">
+      <button class="link-btn primary" id="new-note" title="Nova anotação (N)"><span class="plus"><svg><use href="#i-plus"/></svg></span><span>Nova anotação</span></button>
+      <button class="link-btn" id="print" title="Imprimir"><svg><use href="#i-print"/></svg><span>Imprimir</span></button>
+    </div>
+  </footer>
+
+  <!-- Anotação -->
   <dialog id="note-dialog">
-    <form method="dialog" class="note-card">
-      <div class="note-head">
+    <form method="dialog" class="sheet">
+      <div class="sheet-head">
         <div>
-          <div class="note-weekday" id="note-weekday"></div>
-          <div class="note-date" id="note-date"></div>
+          <div class="sheet-sub" id="note-weekday"></div>
+          <div class="sheet-title" id="note-date"></div>
         </div>
-        <button class="icon-btn" value="close" aria-label="Fechar" title="Fechar (Esc)">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>
-        </button>
+        <button class="icon-btn" value="close" aria-label="Fechar" title="Fechar (Esc)"><svg><use href="#i-close"/></svg></button>
       </div>
       <div id="note-holiday" class="chip" hidden></div>
       <textarea id="note-text" placeholder="Escreva uma anotação para este dia…" spellcheck="true"></textarea>
-      <div class="note-foot">
+      <div class="sheet-foot">
         <span class="hint">Salvo automaticamente</span>
         <button type="button" class="btn danger" id="note-delete">Apagar anotação</button>
       </div>
+    </form>
+  </dialog>
+
+  <!-- Configurações -->
+  <dialog id="settings-dialog">
+    <form method="dialog" class="sheet">
+      <div class="sheet-head">
+        <div class="sheet-title">Configurações</div>
+        <button class="icon-btn" value="close" aria-label="Fechar" title="Fechar (Esc)"><svg><use href="#i-close"/></svg></button>
+      </div>
+
+      <div class="setting">
+        <div class="setting-label">A semana começa no</div>
+        <div class="choice" data-setting="weekStart">
+          <button type="button" data-value="0">Domingo</button>
+          <button type="button" data-value="1">Segunda</button>
+        </div>
+      </div>
+
+      <div class="setting">
+        <div class="setting-label">Tema</div>
+        <div class="choice" data-setting="theme">
+          <button type="button" data-value="system">Sistema</button>
+          <button type="button" data-value="light">Claro</button>
+          <button type="button" data-value="dark">Escuro</button>
+        </div>
+      </div>
+
+      <label class="setting row">
+        <span>
+          <span class="setting-label">Painel lateral</span>
+          <span class="hint">Meses vizinhos, legenda e próximos eventos. Some sozinho em janelas estreitas.</span>
+        </span>
+        <input type="checkbox" class="switch" id="opt-sidebar">
+      </label>
     </form>
   </dialog>
 

@@ -32,28 +32,28 @@ function holidaysForYear(year) {
   if (holidayCache.has(year)) return holidayCache.get(year);
   const easter = easterSunday(year);
   const list = [
-    [new Date(year, 0, 1), "Confraternização Universal", "nacional"],
-    [addDays(easter, -48), "Carnaval", "facultativo"],
-    [addDays(easter, -47), "Carnaval", "facultativo"],
+    [new Date(year, 0, 1), "Confraternização Universal", "nacional", "🎆"],
+    [addDays(easter, -48), "Carnaval", "facultativo", "🎭"],
+    [addDays(easter, -47), "Carnaval", "facultativo", "🎭"],
     [addDays(easter, -46), "Quarta-feira de Cinzas", "facultativo"],
     [addDays(easter, -2), "Sexta-feira Santa", "nacional"],
-    [easter, "Páscoa", "facultativo"],
+    [easter, "Páscoa", "facultativo", "🐣"],
     [new Date(year, 3, 21), "Tiradentes", "nacional"],
-    [new Date(year, 4, 1), "Dia do Trabalho", "nacional"],
+    [new Date(year, 4, 1), "Dia do Trabalho", "nacional", "🛠️"],
     [addDays(easter, 60), "Corpus Christi", "facultativo"],
     [new Date(year, 8, 7), "Independência do Brasil", "nacional"],
     [new Date(year, 9, 12), "Nossa Senhora Aparecida", "nacional"],
-    [new Date(year, 10, 2), "Finados", "nacional"],
+    [new Date(year, 10, 2), "Finados", "nacional", "🕯️"],
     [new Date(year, 10, 15), "Proclamação da República", "nacional"],
-    [new Date(year, 11, 25), "Natal", "nacional"],
+    [new Date(year, 11, 25), "Natal", "nacional", "🎄"],
   ];
   // Dia Nacional de Zumbi e da Consciência Negra: feriado nacional desde 2024 (Lei 14.759/2023)
   if (year >= 2024) {
-    list.push([new Date(year, 10, 20), "Consciência Negra", "nacional"]);
+    list.push([new Date(year, 10, 20), "Consciência Negra", "nacional", "✊🏿"]);
   }
   const map = new Map();
-  for (const [date, name, type] of list) {
-    map.set(dateKey(date), { name, type });
+  for (const [date, name, type, emoji = ""] of list) {
+    map.set(dateKey(date), { name, type, emoji });
   }
   holidayCache.set(year, map);
   return map;
