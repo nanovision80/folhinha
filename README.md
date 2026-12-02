@@ -203,11 +203,9 @@ As releases são geradas automaticamente pelo GitHub Actions (`.github/workflows
 
 1. Atualize `"version"` em `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` e `package.json`.
 2. Escreva as novidades em `.github/RELEASE_NOTES.md`.
-3. Faça o commit e envie uma tag:
-   ```bash
-   git tag v1.1.0
-   git push origin v1.1.0
-   ```
+3. Faça o commit e dispare o workflow de um destes jeitos:
+   - na aba **Actions → Release → Run workflow**, informando a versão (ex.: `v1.1.0`); ou
+   - enviando uma tag: `git tag v1.1.0 && git push origin v1.1.0`
 4. Em poucos minutos, a release aparece em *Releases* com o instalador e a versão portátil anexados.
 
 ---
