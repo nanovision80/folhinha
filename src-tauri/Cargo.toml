@@ -2,6 +2,7 @@
 name = "folhinha"
 version = "1.1.0"
 description = "Folhinha - um calendário simples para o desktop"
+license = "MIT"
 edition = "2021"
 
 [build-dependencies]

@@ -16,6 +16,7 @@
   <img src="https://img.shields.io/badge/Rust-stable-000000?logo=rust&logoColor=white" alt="Rust">
   <img src="https://img.shields.io/badge/HTML%2FCSS%2FJS-puro-F7DF1E?logo=javascript&logoColor=black" alt="HTML, CSS e JavaScript puros">
   <img src="https://img.shields.io/badge/idioma-pt--BR-009C3B" alt="Português do Brasil">
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/nanovision80/folhinha?label=licen%C3%A7a&color=0067c0" alt="Licença MIT"></a>
 </p>
 
 <p align="center">
@@ -227,5 +228,9 @@ As releases são geradas automaticamente pelo GitHub Actions (`.github/workflows
 - [ ] Feriados estaduais e municipais
 - [ ] Exportar e importar anotações (backup)
 - [ ] Número da semana do ano
+
+## 📄 Licença
+
+Distribuído sob a [licença MIT](LICENSE). Você pode usar, copiar, modificar e redistribuir livremente, inclusive para fins comerciais, desde que mantenha o aviso de copyright e a licença.
 
 <p align="center"><sub>Feito com ☕ e <a href="https://tauri.app">Tauri</a>.</sub></p>
