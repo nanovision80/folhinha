@@ -1,22 +1,30 @@
-Primeira versão da **Folhinha**: um calendário simples para o desktop, numa janela comum do Windows. Dá para deixar ao lado de outros programas, maximizar ou usar em tela cheia.
+A **Folhinha 1.1** traz um visual novo, um painel lateral e configurações.
 
-![Folhinha](https://raw.githubusercontent.com/nanovision80/folhinha/main/screenshots/mes-light.png)
+![Folhinha 1.1](https://raw.githubusercontent.com/nanovision80/folhinha/main/screenshots/mes-light.png)
 
 ## ✨ Novidades
-- Visões de **Mês** (padrão), **Semana** e **Ano**
-- **Feriados nacionais do Brasil**, calculados offline:
-  - feriados em vermelho
-  - pontos facultativos em âmbar
-- **Anotações por dia**, salvas automaticamente
-- Tema **claro e escuro**, seguindo o Windows
-- Lembra o tamanho, a posição e a última visualização
-- Atalhos de teclado: `←` `→` para navegar, `H` para hoje, `S` `M` `A` para trocar a visão
+- 🎨 **Visual novo:**
+  - cabeçalho azul-escuro e domingo em vermelho
+  - dia de hoje com a coluna destacada
+  - anotações em blocos coloridos e feriados com emoji (🎄 🎭 🎆)
+- 🗂️ **Painel lateral:**
+  - **mês anterior** e **próximo mês**; clicar em um deles abre o mês na janela principal
+  - legenda de cores
+  - **próximos eventos** (anotações e feriados a partir de hoje)
+- ➕ **Nova anotação** (atalho `N`) e 🖨️ **Imprimir** no rodapé; a impressão sai em paisagem, só com o calendário
+- ⚙️ **Configurações:**
+  - semana começando no **domingo ou na segunda**
+  - tema **Sistema, Claro ou Escuro**
+  - mostrar ou ocultar o painel lateral
+- 📐 O painel lateral some sozinho em janelas estreitas (meia tela) e na visão anual
+
+Suas anotações da versão 1.0 continuam onde estavam.
 
 ## ⬇️ Downloads
 | Arquivo | Descrição |
 |---|---|
-| **`Folhinha_1.0.0_x64-setup.exe`** | Instalador (recomendado): instala para o seu usuário, sem pedir administrador |
-| `Folhinha-portatil.exe` | Versão portátil: roda sem instalar |
+| **`Folhinha_1.1.0_x64-setup.exe`** | Instalador (recomendado). Instala para o seu usuário, sem pedir administrador, e atualiza a versão anterior. |
+| `Folhinha-portatil.exe` | Versão portátil: roda sem instalar. |
 
 **Requisitos:** Windows 10 ou 11 (64 bits) com WebView2. O WebView2 já vem no Windows 11; se faltar, o instalador baixa sozinho.
 

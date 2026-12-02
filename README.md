@@ -41,7 +41,16 @@ O calendário do Windows 11 fica preso ao painel de notificações e some assim 
   - clique em qualquer dia para escrever
   - na visão de semana, digite direto na coluna
   - tudo é salvo automaticamente
-- 🌗 **Tema claro e escuro**, seguindo o Windows
+- 🗂️ **Painel lateral:**
+  - **mês anterior** e **próximo mês**; clicar em um deles abre o mês na janela principal
+  - legenda de cores
+  - **próximos eventos** (anotações e feriados a partir de hoje)
+  - some sozinho em janelas estreitas e na visão anual
+- ➕ **Nova anotação** e 🖨️ **Imprimir** no rodapé; a impressão sai em paisagem, só com o calendário
+- ⚙️ **Configurações:**
+  - semana começando no **domingo ou na segunda**
+  - tema **Sistema, Claro ou Escuro** (a barra de título acompanha)
+  - mostrar ou ocultar o painel lateral
 - 🪟 **Janela normal do Windows:** Snap Layouts (Win+Z), maximizar, redimensionar
 - 💾 **Lembra** o tamanho, a posição e a última visualização usada
 - 🪶 **Leve:** instalador de ~1,4 MB, sem Electron
@@ -54,8 +63,10 @@ O calendário do Windows 11 fica preso ao painel de notificações e some assim 
 | ![Mês, tema claro](screenshots/mes-light.png) | ![Mês, tema escuro](screenshots/mes-dark.png) |
 | **Semana** | **Ano** |
 | ![Semana](screenshots/semana.png) | ![Ano](screenshots/ano.png) |
-| **Anotação de um dia** | **Meia tela (Snap)** |
-| ![Anotação](screenshots/anotacao.png) | ![Janela em meia tela](screenshots/meia-tela.png) |
+| **Anotação de um dia** | **Configurações** |
+| ![Anotação](screenshots/anotacao.png) | ![Configurações](screenshots/configuracoes.png) |
+| **Meia tela (Snap)** | |
+| ![Janela em meia tela](screenshots/meia-tela.png) | |
 
 ## ⬇️ Instalação
 
@@ -63,7 +74,7 @@ Baixe na página de [**Releases**](https://github.com/nanovision80/folhinha/rele
 
 | Arquivo | Para quê |
 |---|---|
-| `Folhinha_1.0.0_x64-setup.exe` | **Instalador** (recomendado). Instala só para o seu usuário, sem pedir administrador, e cria atalho no Menu Iniciar. |
+| `Folhinha_X.Y.Z_x64-setup.exe` | **Instalador** (recomendado). Instala só para o seu usuário, sem pedir administrador, e cria atalho no Menu Iniciar. |
 | `Folhinha-portatil.exe` | **Portátil.** Roda direto, sem instalar. |
 
 > **Aviso do SmartScreen:** o executável não tem assinatura digital, então o Windows pode mostrar *"O Windows protegeu o computador"*. Clique em **Mais informações → Executar assim mesmo**.
@@ -77,6 +88,7 @@ Baixe na página de [**Releases**](https://github.com/nanovision80/folhinha/rele
 | `←` / `→` · `PgUp` / `PgDn` · roda do mouse | Período anterior / próximo |
 | `H` ou `Home` | Ir para hoje |
 | `S` · `M` · `A` | Visão de **S**emana · **M**ês · **A**no |
+| `N` | **N**ova anotação para hoje |
 | `Esc` | Fechar a anotação |
 
 ## 🗂️ Onde ficam as anotações
@@ -146,7 +158,7 @@ Arquivos gerados:
 
 ```
 src-tauri\target\release\folhinha.exe                                 # executável
-src-tauri\target\release\bundle\nsis\Folhinha_1.0.0_x64-setup.exe      # instalador
+src-tauri\target\release\bundle\nsis\Folhinha_1.1.0_x64-setup.exe      # instalador
 ```
 
 ### 🐧 No Linux, gerando o executável para Windows (compilação cruzada)
@@ -169,7 +181,7 @@ Arquivos gerados:
 
 ```
 src-tauri/target/x86_64-pc-windows-gnu/release/folhinha.exe
-src-tauri/target/x86_64-pc-windows-gnu/release/bundle/nsis/Folhinha_1.0.0_x64-setup.exe
+src-tauri/target/x86_64-pc-windows-gnu/release/bundle/nsis/Folhinha_1.1.0_x64-setup.exe
 ```
 
 > A compilação cruzada é marcada como *experimental* pelo Tauri. Funciona bem para este projeto, mas o instalador sai sem assinatura digital.
@@ -214,8 +226,6 @@ As releases são geradas automaticamente pelo GitHub Actions (`.github/workflows
 
 - [ ] Feriados estaduais e municipais
 - [ ] Exportar e importar anotações (backup)
-- [ ] Opção de começar a semana na segunda-feira
 - [ ] Número da semana do ano
-- [ ] Assinatura digital do instalador
 
 <p align="center"><sub>Feito com ☕ e <a href="https://tauri.app">Tauri</a>.</sub></p>
