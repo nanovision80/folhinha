@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Folhinha</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="toolbar">
+    <div class="nav">
+      <button class="icon-btn" id="prev" title="Anterior (←)" aria-label="Anterior">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>
+      </button>
+      <button class="icon-btn" id="next" title="Próximo (→)" aria-label="Próximo">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg>
+      </button>
+      <h1 id="title"></h1>
+    </div>
+    <div class="actions">
+      <button class="btn" id="today" title="Ir para hoje (H)">Hoje</button>
+      <div class="segmented" role="tablist" aria-label="Visualização">
+        <button role="tab" data-view="week" title="Semana (S)">Semana</button>
+        <button role="tab" data-view="month" title="Mês (M)">Mês</button>
+        <button role="tab" data-view="year" title="Ano (A)">Ano</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="view"></main>
+
+  <dialog id="note-dialog">
+    <form method="dialog" class="note-card">
+      <div class="note-head">
+        <div>
+          <div class="note-weekday" id="note-weekday"></div>
+          <div class="note-date" id="note-date"></div>
+        </div>
+        <button class="icon-btn" value="close" aria-label="Fechar" title="Fechar (Esc)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8"/></svg>
+        </button>
+      </div>
+      <div id="note-holiday" class="chip" hidden></div>
+      <textarea id="note-text" placeholder="Escreva uma anotação para este dia…" spellcheck="true"></textarea>
+      <div class="note-foot">
+        <span class="hint">Salvo automaticamente</span>
+        <button type="button" class="btn danger" id="note-delete">Apagar anotação</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="holidays.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
