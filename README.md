@@ -1,52 +1,216 @@
-# Folhinha
+<p align="center">
+  <img src="assets/icon.png" width="128" height="128" alt="Ícone da Folhinha">
+</p>
 
-Um calendário simples para o desktop. É uma janela comum: pode ser arrastada para o lado (Snap do Windows 11), maximizada ou deixada em tela cheia.
+<h1 align="center">Folhinha</h1>
 
-![Visão do mês](screenshots/mes-light.png)
+<p align="center">
+  Um calendário simples e bonito para o desktop, numa janela de verdade.
+</p>
 
-## Recursos
+<p align="center">
+  <a href="https://github.com/nanovision80/folhinha/releases/latest"><img src="https://img.shields.io/github/v/release/nanovision80/folhinha?label=vers%C3%A3o&color=0067c0" alt="Versão"></a>
+  <a href="https://github.com/nanovision80/folhinha/releases"><img src="https://img.shields.io/github/downloads/nanovision80/folhinha/total?label=downloads&color=0067c0" alt="Downloads"></a>
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?logo=windows&logoColor=white" alt="Windows 10 e 11">
+  <img src="https://img.shields.io/badge/Tauri-2-24C8DB?logo=tauri&logoColor=white" alt="Tauri 2">
+  <img src="https://img.shields.io/badge/Rust-stable-000000?logo=rust&logoColor=white" alt="Rust">
+  <img src="https://img.shields.io/badge/HTML%2FCSS%2FJS-puro-F7DF1E?logo=javascript&logoColor=black" alt="HTML, CSS e JavaScript puros">
+  <img src="https://img.shields.io/badge/idioma-pt--BR-009C3B" alt="Português do Brasil">
+</p>
 
-- **Mês** (padrão), **Semana** e **Ano**
-- **Feriados nacionais do Brasil**, calculados offline:
-  - feriados aparecem em vermelho
-  - pontos facultativos (Carnaval, Corpus Christi…) aparecem em âmbar
-- **Anotações por dia**:
-  - clique num dia para anotar
+<p align="center">
+  <a href="https://github.com/nanovision80/folhinha/releases/latest"><b>⬇️ Baixar a versão mais recente</b></a>
+</p>
+
+---
+
+O calendário do Windows 11 fica preso ao painel de notificações e some assim que você clica em outro lugar. A **Folhinha** é um aplicativo comum: você abre e aparece uma janela com o mês atual. Ela pode ficar ao lado dos seus outros programas (Snap), maximizada ou em tela cheia.
+
+![Folhinha: visão do mês](screenshots/mes-light.png)
+
+## ✨ Recursos
+
+- 📅 **Três visualizações:**
+  - **Mês** (padrão)
+  - **Semana**, em colunas para anotar
+  - **Ano**, com os 12 meses de uma vez
+- 🇧🇷 **Feriados nacionais do Brasil**, calculados offline para qualquer ano:
+  - feriados em **vermelho**
+  - pontos facultativos (Carnaval, Quarta-feira de Cinzas, Páscoa, Corpus Christi) em **âmbar**
+- 📝 **Anotações por dia**:
+  - clique em qualquer dia para escrever
   - na visão de semana, digite direto na coluna
-- Tema **claro/escuro** automático, seguindo o Windows
-- Lembra o tamanho e a posição da janela, além da última visualização usada
+  - tudo é salvo automaticamente
+- 🌗 **Tema claro e escuro**, seguindo o Windows
+- 🪟 **Janela normal do Windows:** Snap Layouts (Win+Z), maximizar, redimensionar
+- 💾 **Lembra** o tamanho, a posição e a última visualização usada
+- 🪶 **Leve:** instalador de ~1,4 MB, sem Electron
+- 🔒 **Offline e privado:** nada sai do seu computador
 
-### Atalhos
+## 🖼️ Screenshots
+
+| Mês (claro) | Mês (escuro) |
+|---|---|
+| ![Mês, tema claro](screenshots/mes-light.png) | ![Mês, tema escuro](screenshots/mes-dark.png) |
+| **Semana** | **Ano** |
+| ![Semana](screenshots/semana.png) | ![Ano](screenshots/ano.png) |
+| **Anotação de um dia** | **Meia tela (Snap)** |
+| ![Anotação](screenshots/anotacao.png) | ![Janela em meia tela](screenshots/meia-tela.png) |
+
+## ⬇️ Instalação
+
+Baixe na página de [**Releases**](https://github.com/nanovision80/folhinha/releases/latest):
+
+| Arquivo | Para quê |
+|---|---|
+| `Folhinha_1.0.0_x64-setup.exe` | **Instalador** (recomendado). Instala só para o seu usuário, sem pedir administrador, e cria atalho no Menu Iniciar. |
+| `Folhinha-portatil.exe` | **Portátil.** Roda direto, sem instalar. |
+
+> **Aviso do SmartScreen:** o executável não tem assinatura digital, então o Windows pode mostrar *"O Windows protegeu o computador"*. Clique em **Mais informações → Executar assim mesmo**.
+
+**Requisito:** o [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) da Microsoft. Ele já vem no Windows 11 e na maioria dos Windows 10 atualizados; se faltar, o instalador baixa sozinho.
+
+## ⌨️ Atalhos
 
 | Tecla | Ação |
 |---|---|
-| `←` / `→` (ou PgUp/PgDn, ou a roda do mouse) | Período anterior / próximo |
-| `H` | Ir para hoje |
-| `S` / `M` / `A` | Semana / Mês / Ano |
-| `Esc` | Fechar anotação |
+| `←` / `→` · `PgUp` / `PgDn` · roda do mouse | Período anterior / próximo |
+| `H` ou `Home` | Ir para hoje |
+| `S` · `M` · `A` | Visão de **S**emana · **M**ês · **A**no |
+| `Esc` | Fechar a anotação |
 
-## Onde ficam as anotações
+## 🗂️ Onde ficam as anotações
 
-No perfil do WebView do app: `%LOCALAPPDATA%\br.folhinha.app\EBWebView`. Elas não saem do seu computador.
+As anotações ficam no armazenamento local do app, dentro do seu perfil do Windows:
 
-## Desenvolvimento
-
-O projeto usa [Tauri 2](https://tauri.app): a interface é HTML/CSS/JS puro (pasta `src/`) e a janela é feita em Rust (pasta `src-tauri/`). No Windows, ela usa o WebView2, que já vem no Windows 11.
-
-```bash
-npm install
-npm run dev      # abre o app em modo desenvolvimento
-npm run build    # gera o instalador em src-tauri/target/release/bundle/nsis/
+```
+%LOCALAPPDATA%\br.folhinha.app\EBWebView
 ```
 
-Para mexer só no visual, também dá para abrir `src/index.html` direto no navegador.
+Desinstalar o app ou apagar essa pasta remove as anotações.
 
-Para compilar no Windows, é preciso ter [Rust](https://rustup.rs) e Node.js.
+---
 
-Para compilar no Linux gerando o executável do Windows:
+## 🛠️ Compilando a partir do código
+
+A Folhinha usa o [Tauri 2](https://tauri.app):
+
+- a interface é **HTML, CSS e JavaScript puros**, sem framework e sem bundler (pasta `src/`)
+- a janela é um programa **Rust** pequeno (pasta `src-tauri/`)
+- no Windows, quem desenha a interface é o **WebView2**, o motor do Edge
+
+### Estrutura do projeto
+
+```
+folhinha/
+├── src/                     # Interface (o "app" em si)
+│   ├── index.html
+│   ├── styles.css           # Visual, temas claro/escuro, layout responsivo
+│   ├── app.js               # Visões semana/mês/ano, navegação, anotações
+│   └── holidays.js          # Feriados do Brasil (cálculo da Páscoa incluso)
+├── src-tauri/               # Janela nativa (Rust)
+│   ├── src/main.rs
+│   ├── tauri.conf.json      # Nome, tamanho da janela, instalador
+│   ├── capabilities/        # Permissões da janela
+│   └── icons/               # Ícones gerados a partir de assets/icon.png
+├── assets/icon.svg          # Ícone-fonte
+└── screenshots/
+```
+
+### Pré-requisitos
+
+| Ferramenta | Versão | Observação |
+|---|---|---|
+| [Node.js](https://nodejs.org) | 18 ou mais recente | Só para rodar a CLI do Tauri |
+| [Rust](https://rustup.rs) | estável (testado com 1.97) | Instale com `rustup` |
+| Dependências do sistema | — | Variam por sistema; veja abaixo |
+
+### 🪟 No Windows
+
+1. Instale o **[Microsoft C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)** com a carga de trabalho **"Desenvolvimento para desktop com C++"**.
+2. Instale o **Rust** com o [rustup](https://rustup.rs). O padrão (`x86_64-pc-windows-msvc`) serve.
+3. Instale o **Node.js** LTS.
+4. O **WebView2** já vem no Windows 11.
+
+Depois, no PowerShell:
+
+```powershell
+git clone https://github.com/nanovision80/folhinha.git
+cd folhinha
+npm install
+npm run dev       # abre o app em modo desenvolvimento, com recarga automática
+npm run build     # gera o instalador
+```
+
+Arquivos gerados:
+
+```
+src-tauri\target\release\folhinha.exe                                 # executável
+src-tauri\target\release\bundle\nsis\Folhinha_1.0.0_x64-setup.exe      # instalador
+```
+
+### 🐧 No Linux, gerando o executável para Windows (compilação cruzada)
+
+As versões publicadas foram geradas assim, no Ubuntu:
 
 ```bash
+# Ferramentas
 rustup target add x86_64-pc-windows-gnu
 sudo apt install mingw-w64 nsis
+
+# Compilação
+git clone https://github.com/nanovision80/folhinha.git
+cd folhinha
+npm install
 npx tauri build --target x86_64-pc-windows-gnu
 ```
+
+Arquivos gerados:
+
+```
+src-tauri/target/x86_64-pc-windows-gnu/release/folhinha.exe
+src-tauri/target/x86_64-pc-windows-gnu/release/bundle/nsis/Folhinha_1.0.0_x64-setup.exe
+```
+
+> A compilação cruzada é marcada como *experimental* pelo Tauri. Funciona bem para este projeto, mas o instalador sai sem assinatura digital.
+
+### 🐧🍎 Rodando nativamente no Linux ou macOS
+
+O código é multiplataforma. Para rodar fora do Windows, instale as [dependências do Tauri para o seu sistema](https://v2.tauri.app/start/prerequisites/). No Ubuntu/Debian:
+
+```bash
+sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file \
+  libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+```
+
+Depois rode `npm run dev`. Para gerar pacotes `.deb`/`.AppImage` ou `.dmg`, troque `"targets"` em `src-tauri/tauri.conf.json` (por exemplo, `"all"`).
+
+### 🎨 Mexendo só no visual
+
+A interface não depende de nada do Tauri. Abra `src/index.html` direto no navegador e edite `styles.css` ou `app.js`. Para testar o tema escuro, use as DevTools do navegador (*Rendering → prefers-color-scheme: dark*).
+
+### 🖌️ Trocando o ícone
+
+Edite `assets/icon.svg`, exporte como PNG de 1024×1024 em `assets/icon.png` e gere todos os tamanhos:
+
+```bash
+npx tauri icon assets/icon.png
+```
+
+### 📦 Publicando uma nova versão
+
+1. Atualize `"version"` em `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml` e `package.json`.
+2. Rode `npm run build` (ou a compilação cruzada acima).
+3. Crie uma *release* no GitHub com a tag `vX.Y.Z` e anexe o instalador e o `.exe`.
+
+---
+
+## 🗺️ Ideias para o futuro
+
+- [ ] Feriados estaduais e municipais
+- [ ] Exportar e importar anotações (backup)
+- [ ] Opção de começar a semana na segunda-feira
+- [ ] Número da semana do ano
+- [ ] Assinatura digital do instalador
+
+<p align="center"><sub>Feito com ☕ e <a href="https://tauri.app">Tauri</a>.</sub></p>
